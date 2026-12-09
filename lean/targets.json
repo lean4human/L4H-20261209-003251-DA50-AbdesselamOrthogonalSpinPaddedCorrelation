@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-003251-DA50-AbdesselamOrthogonalSpinPaddedCorrelation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $N$ and a finite set of $p$ lattice sites, let $\\sigma_i$ be independent spins with the $O(N)$-invariant Borel probability law on the unit sphere $S^{N-1}\\subset\\mathbb R^N$. Let $E=\\{\\{i,j\\}:1\\le i<j\\le p\\}$. For $c\\in\\mathbb N^E$, write $O^c=\\prod_{\\{i,j\\}\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{\\{i,j\\}}}$ and let $\\langle\\cdot\\rangle$ denote expectation under the product of the one-spin laws. Take $a,b,u\\in\\mathbb N^E$, where $u\\ne0$ and $\\sum_{e\\in E:\\,i\\in e}u_e$ is even for every site $i$.\n\nDoes equation (5) hold for every such choice?\n\n$$\n\\langle O^{u+a+b}\\rangle\\langle O^u\\rangle \\ge \\langle O^{u+a}\\rangle\\langle O^{u+b}\\rangle.\n$$",
+          "title": "Abdesselam’s Problem 1 on the padded correlation inequality for the O(N) model",
+          "value": "This tests whether the free-spin correlation inequality extends to moments with a common even padding."
+        },
+        "zh": {
+          "statement": "设 $N$ 为正整数，格点集合有限，大小为 $p$。各自旋 $\\sigma_i$ 独立，服从单位球面 $S^{N-1}\\subset\\mathbb R^N$ 上的 $O(N)$ 不变 Borel 概率律。令 $E=\\{\\{i,j\\}:1\\le i<j\\le p\\}$。对 $c\\in\\mathbb N^E$，记 $O^c=\\prod_{\\{i,j\\}\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{\\{i,j\\}}}$，并用 $\\langle\\cdot\\rangle$ 表示单自旋概率律的乘积测度下的期望。取 $a,b,u\\in\\mathbb N^E$，其中 $u\\ne0$，且对每个格点 $i$，$\\sum_{e\\in E:\\,i\\in e}u_e$ 为偶数。\n\n式 (5) 是否对所有这样的选取成立？\n\n$$\n\\langle O^{u+a+b}\\rangle\\langle O^u\\rangle \\ge \\langle O^{u+a}\\rangle\\langle O^{u+b}\\rangle.\n$$",
+          "title": "Abdesselam 问题 1：O(N) 模型的填充关联不等式",
+          "value": "本题检验自由自旋的关联不等式能否推广到带相同偶填充的矩。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abdelmalek Abdesselam"
+        ],
+        "locator": "§4, Problem 1, first model (printed p. 14). Equation (5) is on p. 7. The O(N) model is defined on pp. 2–3, and the padding parity and PCGKS 2 inequalities on pp. 5–6.",
+        "path": "README.md",
+        "prior_credit": "Abdesselam attributes the unpadded case u=0 to Ira Herbst and Bernhard Baumgartner. The five-cycle moment computation is due to the TrureTuring Problem 2 refutation. Putting the cycle index in all three slots u, a and b gives the counterexample to (5).",
+        "revision": "0d5129d8e23cd77bf2eb6969d9c056a36f2efc64",
+        "sha256": "dda58de64e157c2f527ec2c57f40e4d1354a745a0ea39fbd3fba7995dbe95ea8"
+      },
+      "state": "preparing",
+      "target_digest": "f946ed4a01ba8f778707c452a6e3a1fb045008d0d3072633e7fff5273ca6328c"
+    }
+  }
 }
