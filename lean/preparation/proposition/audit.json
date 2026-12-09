@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 1 gives the two-point unit sphere. When p = 0 or p = 1, there are no edges and the nonzero-padding premise is impossible.",
+      "clause": "finite-sites-and-dimension",
+      "conclusion": "The inequality is quantified over every such finite collection of spins.",
+      "definitions": "Fin p labels the chosen sites and Fin N labels real coordinates. Spin N is the Euclidean unit sphere subtype.",
+      "dependencies": "arXiv:2207.07603v2, printed pp. 2–3 and 14. The Lean sphere is Metric.sphere with radius one.",
+      "hypotheses": "Only positivity of N is required. The original free observable depends on the lattice through the site labels and all unordered pairs.",
+      "nonvacuity": "At p = 2 the sole edge can carry exponent 2. In particular N = 2 and p = 5 also satisfy the domains.",
+      "quantifiers": "The dimension ranges over all positive integers. The number of sites ranges over finite cardinalities.",
+      "scope_and_credit": "Abdelmalek Abdesselam poses the O(N) branch of §4 Problem 1. The adjacent complex projective branch has different spins and observables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the two directions have equal mass. In dimension two, rotations are angle translations and reflections act by angle reversal and translation, all preserving normalized Haar.",
+      "clause": "free-sphere-law",
+      "conclusion": "Measure.pi gives the product probability law in the paper. Each moment is the integral of the associated spin monomial.",
+      "definitions": "At N = 2, push normalized Haar on the angle circle forward by cosine and sine. Elsewhere, normalize the angular measure of Euclidean volume.",
+      "dependencies": "The Mathlib toSphere_apply' cone formula divides out by total angular mass. Orthogonal maps preserve Euclidean volume and commute with radial scaling. Uniqueness gives the original invariant probability. The paper defines free expectations on p. 2.",
+      "hypotheses": "The ambient dimension is positive and the spin law is Borel. Equation (5) is the m = 0 case with free expectations.",
+      "nonvacuity": "In each positive dimension the cone formula for angular measure gives finite positive total mass, and normalized Haar gives the planar probability law.",
+      "quantifiers": "The same one-spin law is used on each of the p independent sites in each of the four moments.",
+      "scope_and_credit": "Abdesselam explicitly sets m = 0 immediately before (5). J in the general interaction is an empty vector at m = 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge of exponent zero contributes one, including at zero inner product. Site labels can be shifted from 1 through p to the zero-based Fin p.",
+      "clause": "pair-observables-and-moments",
+      "conclusion": "The four integrals use the multi-indices u+a+b, u, u+a and u+b in their respective positions in (5).",
+      "definitions": "The subtype of pairs i < j indexes each unordered pair once. dotProduct on the real coordinates gives the Euclidean inner product. The finite product is the monomial.",
+      "dependencies": "The O(N) model on printed pp. 2–3, the monomial convention on p. 1 and equation (5) on p. 7.",
+      "hypotheses": "Each site value is a unit spin. Natural exponents and a finite product give bounded continuous observables on the product of spheres.",
+      "nonvacuity": "The five-cycle uses five of the ten unordered pairs at p = 5 and zero exponents on the other five pairs.",
+      "quantifiers": "A natural exponent is supplied for every pair in each moment. The sum of exponent vectors is pointwise.",
+      "scope_and_credit": "The paper's real pair inner product is the basic observable in the O(N) branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "u = 0 is outside Problem 1. Individual edge multiplicities may be odd when each endpoint total is even.",
+      "clause": "nonzero-even-padding",
+      "conclusion": "The comparison is required for every pair a and b with each such padding.",
+      "definitions": "The two endpoint indicators in evenPadding sum the weights of the incident edges at each site. Reduction modulo two expresses the kernel of the source parity map.",
+      "dependencies": "The endpoint parity map is on pp. 5–6, the even-padding condition is in PCGKS 2 on p. 6, and Problem 1 on p. 14 specifies u ≠ 0.",
+      "hypotheses": "u differs from the zero exponent vector and every site has even total incident multiplicity.",
+      "nonvacuity": "The indicator of a simple five-cycle is nonzero and gives total incident multiplicity two at every site.",
+      "quantifiers": "u, a and b range over natural exponent vectors. The padding restrictions apply only to u.",
+      "scope_and_credit": "Abdesselam cites Ira Herbst and Bernhard Baumgartner for the unpadded O(N) inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a = 0 or b = 0, the two products coincide. The comparison also allows equality in general.",
+      "clause": "equation-five",
+      "conclusion": "The product of the u+a+b and u moments is at least the product of the u+a and u+b moments, as in (5).",
+      "definitions": "Both sides are products of two real free moments from one model and one padding.",
+      "dependencies": "arXiv:2207.07603v2, §1 equation (5) and §4 Problem 1. The moment calculation is adapted from the body of the fixed TrureTuring Problem 2 theorem.",
+      "hypotheses": "N is positive and u is a nonzero even exponent vector. The equation permits unrestricted natural a and b.",
+      "nonvacuity": "At N = 2, the five-cycle padding and a = b = u give moments 1/16, 17/512 and 61/4096 and a gap of −45/262144.",
+      "quantifiers": "The comparison follows all universal binders for the model and each of the three exponent vectors.",
+      "scope_and_credit": "The statement records Abdesselam’s question as posed in 2022. TrureTuring’s fixed five-cycle computation supplies the moments used by the independent Lean disproof of this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "970cc523f4bb535dda6a6a986655b2876dbc853a50079fdcf81fd206052bdfd6",
+  "repository": "lean4human/L4H-20261209-003251-DA50-AbdesselamOrthogonalSpinPaddedCorrelation",
+  "reviewer_operation": "site-review-AJUYi_ggBFZ426Mo_AXC2KNj_UIArR0V0hzs5DUuLa4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared v2 Problem 1 and equation (5) with both frozen manuscripts, both publication languages and the actual Target.lean at the review endpoint's source SHA. The July 2022 v1 already contains the same question. Positive dimension, every finite set of sites, the free product of invariant sphere laws, each edge inner product, the common nonzero even padding, the arbitrary natural increments a and b, and the exact four-moment comparison agree. Positive-dimensional normalized angular measure has the requisite invariance by radial scaling and invariance of Euclidean volume. Planar normalized Haar has the requisite invariance under angle translations and reversal. The original author is Abdelmalek Abdesselam. The paper attributes the unpadded O(N) case to Ira Herbst and Bernhard Baumgartner. The five-cycle computation was verified at the cited TrureTuring commit, and the submitted evidence independently compiles as a disproof of this exact Lean target. The paper's open-question classification records its status in the cited version.",
+  "source_digest": "dda58de64e157c2f527ec2c57f40e4d1354a745a0ea39fbd3fba7995dbe95ea8",
+  "target_id": "proposition"
+}
