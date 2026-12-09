@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $N$ and a finite set of $p$ lattice sites, let $\\sigma_i$ be independent spins with the $O(N)$-invariant Borel probability law on the unit sphere $S^{N-1}\\subset\\mathbb R^N$.",
+      "id": "finite-sites-and-dimension",
+      "lean_fragment": "∀ (N p : ℕ), 0 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $N$ and a finite set of $p$ lattice sites, let $\\sigma_i$ be independent spins with the $O(N)$-invariant Borel probability law on the unit sphere $S^{N-1}\\subset\\mathbb R^N$.",
+      "id": "free-sphere-law",
+      "lean_fragment": "∂Measure.pi (fun _ => AbdesselamEquationFive.spinMeasure N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $c\\in\\mathbb N^E$, write $O^c=\\prod_{\\{i,j\\}\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{\\{i,j\\}}}$ and let $\\langle\\cdot\\rangle$ denote expectation under the product of the one-spin laws.",
+      "id": "pair-observables-and-moments",
+      "lean_fragment": "∏ e, dotProduct (WithLp.ofLp (x e.1.1).val) (WithLp.ofLp (x e.1.2).val) ^ u e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $a,b,u\\in\\mathbb N^E$, where $u\\ne0$ and $\\sum_{e\\in E:\\,i\\in e}u_e$ is even for every site $i$.",
+      "id": "nonzero-even-padding",
+      "lean_fragment": "u ≠ 0 → AbdesselamEquationFive.evenPadding u →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\langle O^{u+a+b}\\rangle\\langle O^u\\rangle \\ge \\langle O^{u+a}\\rangle\\langle O^{u+b}\\rangle.",
+      "id": "equation-five",
+      "lean_fragment": "AbdesselamEquationFive.moment N p (u + a + b) *\n      AbdesselamEquationFive.moment N p u ≥\n      AbdesselamEquationFive.moment N p (u + a) *\n        AbdesselamEquationFive.moment N p (u + b)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0d5129d8e23cd77bf2eb6969d9c056a36f2efc64",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the O(N) branch of Problem 1 as the universal four-moment comparison in equation (5).",
+      "credit": "Abdelmalek Abdesselam posed Problem 1 in arXiv:2207.07603. The paper credits Ira Herbst and Bernhard Baumgartner for u = 0. The five-cycle moments used in the disproof come from the fixed TrureTuring work on Problem 2.",
+      "motivation": "Abdesselam asks whether the free-spin second correlation inequality extends to a common nonzero even padding.",
+      "statement": "For a positive integer $N$ and a finite set of $p$ lattice sites, let $\\sigma_i$ be independent spins with the $O(N)$-invariant Borel probability law on the unit sphere $S^{N-1}\\subset\\mathbb R^N$. Let $E=\\{\\{i,j\\}:1\\le i<j\\le p\\}$. For $c\\in\\mathbb N^E$, write $O^c=\\prod_{\\{i,j\\}\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{\\{i,j\\}}}$ and let $\\langle\\cdot\\rangle$ denote expectation under the product of the one-spin laws. Take $a,b,u\\in\\mathbb N^E$, where $u\\ne0$ and $\\sum_{e\\in E:\\,i\\in e}u_e$ is even for every site $i$.\n\nDoes equation (5) hold for every such choice?\n\n$$\n\\langle O^{u+a+b}\\rangle\\langle O^u\\rangle \\ge \\langle O^{u+a}\\rangle\\langle O^{u+b}\\rangle.\n$$",
+      "title": "Abdesselam’s Problem 1 on the padded correlation inequality for the O(N) model"
+    },
+    "zh": {
+      "contribution": "目标把问题 1 的 O(N) 分支表述为式 (5) 中四个自由矩的普遍比较。",
+      "credit": "Abdelmalek Abdesselam 在 arXiv:2207.07603 提出问题 1。原文将 u = 0 的结果归于 Ira Herbst 和 Bernhard Baumgartner。否证所用五环矩来自 TrureTuring 对问题 2 的固定版本研究。",
+      "motivation": "Abdesselam 问自由自旋的第二关联不等式能否推广到共同的非零偶填充。",
+      "statement": "设 $N$ 为正整数，格点集合有限，大小为 $p$。各自旋 $\\sigma_i$ 独立，服从单位球面 $S^{N-1}\\subset\\mathbb R^N$ 上的 $O(N)$ 不变 Borel 概率律。令 $E=\\{\\{i,j\\}:1\\le i<j\\le p\\}$。对 $c\\in\\mathbb N^E$，记 $O^c=\\prod_{\\{i,j\\}\\in E}(\\sigma_i\\cdot\\sigma_j)^{c_{\\{i,j\\}}}$，并用 $\\langle\\cdot\\rangle$ 表示单自旋概率律的乘积测度下的期望。取 $a,b,u\\in\\mathbb N^E$，其中 $u\\ne0$，且对每个格点 $i$，$\\sum_{e\\in E:\\,i\\in e}u_e$ 为偶数。\n\n式 (5) 是否对所有这样的选取成立？\n\n$$\n\\langle O^{u+a+b}\\rangle\\langle O^u\\rangle \\ge \\langle O^{u+a}\\rangle\\langle O^{u+b}\\rangle.\n$$",
+      "title": "Abdesselam 问题 1：O(N) 模型的填充关联不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-003251-DA50-AbdesselamOrthogonalSpinPaddedCorrelation",
+  "review_scope": {
+    "boundary_cases": "N = 1 is included. At fewer than two sites the nonzero-padding premise is impossible. Both zero a and zero b are permitted, and equality is allowed.",
+    "correspondence": {
+      "conclusion": "The target tests the universal nonnegativity of the left side minus the right side of (5).",
+      "correspondence": "Choose an ordering of the sites. Each paper edge then corresponds to the unique Lean pair with increasing indices. The coordinate dot product is the basic observable. Orthogonal invariance and normalization identify each one-spin measure with the paper law. Site parity equals the source endpoint sum modulo two. These identifications give each of the four moments and the inequality direction.",
+      "definitions": "Fin p labels sites, the ordered-pair representatives index edges, the sphere laws are the normalized angular measure and planar Haar pushforward, and moment integrates the edge monomials against the independent product law.",
+      "hypotheses": "N is a positive integer, the site set is finite, all exponents are natural, and the common padding u is nonzero and has even incident exponent sum at each site.",
+      "reviewer": "site-review-AJUYi_ggBFZ426Mo_AXC2KNj_UIArR0V0hzs5DUuLa4",
+      "scope": "The real O(N), free-expectation branch at m = 0 with nonzero even padding. The complex projective branch, the full XY PGG family in Problem 2 and the unpadded CGKS 2 conjecture have separate statements.",
+      "source_statement": "Abdelmalek Abdesselam, arXiv:2207.07603v2 of 2 August 2022, §4 Problem 1, real O(N) branch, printed p. 14. Equation (5) is on p. 7."
+    },
+    "dependencies": "The paper's free law and monomial conventions on pp. 1–3, parity and PCGKS 2 on pp. 5–6, and equation (5) and Problem 1 on pp. 7 and 14. The target uses pinned Mathlib sphere, Haar and product integration definitions.",
+    "domains": "Positive spin dimension, finite lattice-site labels, real unit-sphere spin values and natural multi-indices on all unordered site pairs.",
+    "nonvacuity": "A five-cycle at N = 2 with unit edge multiplicities supplies a nonzero even padding. Using it as each of u, a and b makes (5) strictly false.",
+    "preparer": "site-publication-0d5129d8e23cd77bf2eb6969d9c056a36f2efc64",
+    "reviewer": "site-review-AJUYi_ggBFZ426Mo_AXC2KNj_UIArR0V0hzs5DUuLa4",
+    "source_sha256": "dda58de64e157c2f527ec2c57f40e4d1354a745a0ea39fbd3fba7995dbe95ea8",
+    "target_digest": "f946ed4a01ba8f778707c452a6e3a1fb045008d0d3072633e7fff5273ca6328c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abdelmalek Abdesselam"
+    ],
+    "locator": "§4, Problem 1, first model (printed p. 14). Equation (5) is on p. 7. The O(N) model is defined on pp. 2–3, and the padding parity and PCGKS 2 inequalities on pp. 5–6.",
+    "path": "README.md",
+    "prior_credit": "Abdesselam attributes the unpadded case u=0 to Ira Herbst and Bernhard Baumgartner. The five-cycle moment computation is due to the TrureTuring Problem 2 refutation. Putting the cycle index in all three slots u, a and b gives the counterexample to (5).",
+    "revision": "0d5129d8e23cd77bf2eb6969d9c056a36f2efc64",
+    "sha256": "dda58de64e157c2f527ec2c57f40e4d1354a745a0ea39fbd3fba7995dbe95ea8"
+  },
+  "source_digest": "dda58de64e157c2f527ec2c57f40e4d1354a745a0ea39fbd3fba7995dbe95ea8",
+  "sources": {
+    "README.md": {
+      "sha256": "dda58de64e157c2f527ec2c57f40e4d1354a745a0ea39fbd3fba7995dbe95ea8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Fourier.AddCircle\nimport Mathlib.MeasureTheory.Constructions.HaarToSphere\nimport Mathlib.MeasureTheory.Integral.Pi\nimport Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace\n\nopen MeasureTheory Finset\nopen scoped ENNReal\n\n/-- Unit spins in the real Euclidean space of dimension N. -/\nabbrev AbdesselamEquationFive.Spin (N : ℕ) :=\n  Metric.sphere (0 : EuclideanSpace ℝ (Fin N)) 1\n\n/-- The planar unit spin at a given angle. -/\nnoncomputable def AbdesselamEquationFive.angleSpin (θ : AddCircle (2 * Real.pi)) :\n    AbdesselamEquationFive.Spin 2 :=\n  ⟨WithLp.toLp 2 ![Real.Angle.cos θ, Real.Angle.sin θ], by\n    rw [Metric.mem_sphere, dist_zero_right]\n    have h : ‖WithLp.toLp 2 ![Real.Angle.cos θ, Real.Angle.sin θ]‖ ^ 2 = (1 : ℝ) := by\n      rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]\n      exact Real.Angle.cos_sq_add_sin_sq θ\n    nlinarith [norm_nonneg (WithLp.toLp 2 ![Real.Angle.cos θ, Real.Angle.sin θ])]⟩\n\n/-- The normalized Haar law on angles. -/\nnoncomputable def AbdesselamEquationFive.angleMeasure : Measure (AddCircle (2 * Real.pi)) :=\n  @AddCircle.haarAddCircle (2 * Real.pi) ⟨Real.two_pi_pos⟩\n\n/-- The one-spin uniform sphere law. In dimension two, use the angle parametrization.\nIn the other positive dimensions, normalize the angular measure of Euclidean volume. -/\nnoncomputable def AbdesselamEquationFive.spinMeasure :\n    (N : ℕ) → Measure (AbdesselamEquationFive.Spin N)\n  | 2 => Measure.map AbdesselamEquationFive.angleSpin AbdesselamEquationFive.angleMeasure\n  | N =>\n    let angular := (volume : Measure (EuclideanSpace ℝ (Fin N))).toSphere\n    (angular Set.univ)⁻¹ • angular\n\n/-- A multi-index is even when the total multiplicity at each site is even. -/\ndef AbdesselamEquationFive.evenPadding {p : ℕ}\n    (u : {e : Fin p × Fin p // e.1 < e.2} → ℕ) : Prop :=\n  ∀ i : Fin p, (∑ e : {e : Fin p × Fin p // e.1 < e.2},\n    ((if e.1.1 = i then u e else 0) + (if e.1.2 = i then u e else 0))) % 2 = 0\n\n/-- Free expectation of the product of pairwise spin inner products to the given powers. -/\nnoncomputable def AbdesselamEquationFive.moment (N p : ℕ)\n    (u : {e : Fin p × Fin p // e.1 < e.2} → ℕ) : ℝ :=\n  ∫ x : Fin p → Metric.sphere (0 : EuclideanSpace ℝ (Fin N)) 1,\n    ∏ e, dotProduct (WithLp.ofLp (x e.1.1).val) (WithLp.ofLp (x e.1.2).val) ^ u e\n    ∂Measure.pi (fun _ => AbdesselamEquationFive.spinMeasure N)\n\n/-- Equation (5) of Abdesselam, arXiv:2207.07603v2, for the O(N) branch of Problem 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N p : ℕ), 0 < N →\n    ∀ (u a b : {e : Fin p × Fin p // e.1 < e.2} → ℕ),\n    u ≠ 0 → AbdesselamEquationFive.evenPadding u →\n    AbdesselamEquationFive.moment N p (u + a + b) *\n      AbdesselamEquationFive.moment N p u ≥\n      AbdesselamEquationFive.moment N p (u + a) *\n        AbdesselamEquationFive.moment N p (u + b)\n",
+    "state": "preparing",
+    "target_digest": "f946ed4a01ba8f778707c452a6e3a1fb045008d0d3072633e7fff5273ca6328c"
+  },
+  "target_id": "proposition"
+}
